@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Will Start Soon | Exam Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: move 25s infinite;
+            bottom: -150px;
+        }
+
+        .bg-animation span:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .bg-animation span:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .bg-animation span:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .bg-animation span:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .bg-animation span:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+
+        @keyframes move {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* Timer */
+        .timer {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.8s ease-out;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .timer i {
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .timer-value {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        /* Box */
+        .box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            width: 600px;
+            max-width: 90%;
+            padding: 50px;
+            text-align: center;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            animation: gradientMove 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Icon */
+        .exam-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6); }
+        }
+
+        .exam-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        /* Title */
+        h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: fadeIn 0.8s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Start Time */
+        .start {
+            color: #28a745;
+            font-size: 1.3rem;
+            margin-top: 10px;
+            font-weight: 600;
+            animation: fadeIn 0.8s ease-out 0.7s both;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .start i {
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Countdown */
+        .countdown {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 30px 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeIn 0.8s ease-out 0.9s both;
+            position: relative;
+        }
+
+        .countdown::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            animation: expandWidth 1s ease-out 1.2s both;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+
+        /* Countdown Units */
+        .countdown-units {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            animation: fadeIn 0.8s ease-out 1.1s both;
+        }
+
+        .countdown-unit {
+            text-align: center;
+        }
+
+        .countdown-unit-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px 25px;
+            border-radius: 15px;
+            min-width: 80px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .countdown-unit-value:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .countdown-unit-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Message */
+        .message {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 20px;
+            animation: fadeIn 0.8s ease-out 1.3s both;
+        }
+
+        /* Start Now Button */
+        .start-now-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 30px;
+            animation: fadeIn 0.8s ease-out 1.5s both;
+        }
+
+        .start-now-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.4);
+        }
+
+        .start-now-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 30px;
+            animation: fadeIn 0.8s ease-out 1.5s both;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s linear;
+        }
+
+        /* Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timer {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+
+            .box {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .countdown {
+                font-size: 3rem;
+            }
+
+            .countdown-units {
+                gap: 15px;
+            }
+
+            .countdown-unit-value {
+                font-size: 1.8rem;
+                padding: 10px 15px;
+                min-width: 60px;
+            }
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+            bottom: calc(100% + 10px);
+        }
+
+        /* Sound Wave Animation */
+        .sound-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            margin-top: 20px;
+        }
+
+        .sound-bar {
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+            animation: soundWave 1s ease-in-out infinite;
+        }
+
+        .sound-bar:nth-child(1) { animation-delay: 0s; }
+        .sound-bar:nth-child(2) { animation-delay: 0.1s; }
+        .sound-bar:nth-child(3) { animation-delay: 0.2s; }
+        .sound-bar:nth-child(4) { animation-delay: 0.3s; }
+        .sound-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes soundWave {
+            0%, 100% { height: 20px; }
+            50% { height: 40px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Timer -->
+    <div class="timer tooltip" data-tooltip="Time Remaining">
+        <i class="fas fa-clock"></i>
+        <span>Time Remaining:</span>
+        <span class="timer-value" id="timer">00:00:00</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="box">
+
+            <!-- Icon -->
+            <div class="exam-icon">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+
+            <!-- Title -->
+            <h1>Exam Will Start Soon</h1>
+
+            <!-- Start Time -->
+            <div class="start">
+                <i class="fas fa-bell"></i>
+                <span>Exam will start at 9:00 AM</span>
+            </div>
+
+            <!-- Countdown -->
+            <div class="countdown" id="mainTimer">00:00:00</div>
+
+            <!-- Countdown Units -->
+            <div class="countdown-units">
+                <div class="countdown-unit">
+                    <div class="countdown-unit-value" id="hours">00</div>
+                    <div class="countdown-unit-label">Hours</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-unit-value" id="minutes">00</div>
+                    <div class="countdown-unit-label">Minutes</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-unit-value" id="seconds">00</div>
+                    <div class="countdown-unit-label">Seconds</div>
+                </div>
+            </div>
+
+            <!-- Message -->
+            <p class="message">Please wait until the exam begins.</p>
+
+            <!-- Start Now Button -->
+            <button class="start-now-btn" onclick="startExamNow()">
+                <i class="fas fa-play"></i> Start Exam Now
+            </button>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Progress</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Sound Wave -->
+            <div class="sound-wave">
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Countdown Timer
+        var targetTime = new Date();
+        targetTime.setHours(9);
+        targetTime.setMinutes(0);
+        targetTime.setSeconds(0);
+
+        // If it's already past 9 AM, set for next day
+        if (new Date() > targetTime) {
+            targetTime.setDate(targetTime.getDate() + 1);
+        }
+
+        var startTime = new Date();
+        var totalDuration = targetTime - startTime;
+
+        function updateCountdown() {
+            var now = new Date().getTime();
+            var distance = targetTime - now;
+
+            if (distance < 0) {
+                document.getElementById("timer").innerHTML = "EXAM STARTED!";
+                document.getElementById("mainTimer").innerHTML = "EXAM STARTED!";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+                document.getElementById("progressFill").style.width = "100%";
+                document.getElementById("progressPercent").innerHTML = "100%";
+                
+                // Redirect to exam
+                setTimeout(() => {
+                    window.location.href = 'stuexam.html';
+                }, 2000);
+                return;
+            }
+
+            var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+            var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+            var seconds = Math.floor((distance % (1000*60))/1000);
+
+            // Add leading zeros
+            hours = hours < 10 ? "0" + hours : hours;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            var time = hours + ":" + minutes + ":" + seconds;
+
+            document.getElementById("timer").innerHTML = time;
+            document.getElementById("mainTimer").innerHTML = time;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            // Update progress
+            var elapsed = now - startTime;
+            var progress = Math.min((elapsed / totalDuration) * 100, 100);
+            document.getElementById("progressFill").style.width = progress + "%";
+            document.getElementById("progressPercent").innerHTML = Math.round(progress) + "%";
+        }
+
+        // Initialize
+        createParticles();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Add visual feedback for time passing
+        setInterval(() => {
+            const mainTimer = document.getElementById('mainTimer');
+            mainTimer.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                mainTimer.style.transform = 'scale(1)';
+            }, 100);
+        }, 1000);
+
+        // Start Exam Now button
+        function startExamNow() {
+            window.location.href = 'stuexam.html';
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                window.location.href = 'instuction.html';
+            }
+        });
+    </script>
+
+</body>
+</html>

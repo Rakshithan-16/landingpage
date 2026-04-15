@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rate This Test - stuexam</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 20px 30px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Rating Container */
+.rating-container {
+    background: white;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.rating-title {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.rating-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* Star Rating */
+.star-rating {
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 20px;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    font-size: 50px;
+    color: #ddd;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: #ffc107;
+    transform: scale(1.1);
+    text-shadow: 0 0 20px rgba(255, 193, 7, 0.5);
+}
+
+/* Extra Questions with Stars */
+.extra-questions {
+    margin-bottom: 35px;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 20px;
+}
+
+.extra-questions h3 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.question-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.question-row:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.question-row label {
+    font-weight: 600;
+    color: #1e3c72;
+    font-size: 15px;
+}
+
+.star-small {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.star-small input {
+    display: none;
+}
+
+.star-small label {
+    font-size: 24px;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 2px;
+}
+
+.star-small label:hover,
+.star-small label:hover ~ label,
+.star-small input:checked ~ label {
+    color: #ffc107;
+    transform: scale(1.15);
+}
+
+/* Text Rating */
+.text-rating {
+    margin-bottom: 35px;
+}
+
+.text-rating label {
+    display: block;
+    font-weight: 600;
+    color: #1e3c72;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.text-rating textarea {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+    min-height: 120px;
+    transition: all 0.3s ease;
+}
+
+.text-rating textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.text-rating textarea::placeholder {
+    color: #aaa;
+}
+
+/* Submit Button */
+.submit-rating {
+    text-align: center;
+}
+
+.submit-rating button {
+    padding: 16px 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-rating button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.btn-thankyou {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%) !important;
+    color: white !important;
+    box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4) !important;
+    padding: 16px 50px !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-radius: 30px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    margin-top: 25px !important;
+    width: 280px !important;
+}
+
+.btn-thankyou:hover {
+    background: linear-gradient(135deg, #218838 0%, #1e7e34 100%) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.6) !important;
+}
+
+/* Thank You Message */
+.thank-you {
+    display: none;
+    text-align: center;
+    padding: 50px 30px;
+}
+
+.thank-you h2 {
+    color: #1e3c72;
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.thank-you p {
+    color: #666;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.star-display {
+    font-size: 60px;
+    color: #ffc107;
+    margin: 25px 0;
+    text-shadow: 0 0 30px rgba(255, 193, 7, 0.5);
+}
+
+/* Decorative Elements */
+.rating-container::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .rating-container {
+        margin: 20px;
+        padding: 25px;
+    }
+    
+    .rating-title {
+        font-size: 26px;
+    }
+    
+    .star-rating label {
+        font-size: 40px;
+    }
+    
+    .question-row {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .submit-rating button,
+    .btn-thankyou {
+        width: 100%;
+    }
+}
+</style>
+
+<script>
+function updateStars(value) {
+    var stars = document.querySelectorAll('.star-rating input');
+    stars.forEach(function(star) {
+        star.checked = (star.value === value);
+    });
+    calculateAverage();
+}
+
+function calculateAverage() {
+    var total = 0;
+    var count = 0;
+
+    var smallStarGroups = document.querySelectorAll('.star-small');
+    smallStarGroups.forEach(function(group) {
+        var checked = group.querySelector('input:checked');
+        if(checked) {
+            total += parseInt(checked.value);
+            count++;
+        }
+    });
+
+    var avg = count > 0 ? Math.round(total / count) : 0;
+
+    var topStars = document.querySelectorAll('.star-rating input');
+    topStars.forEach(function(star) {
+        star.checked = (parseInt(star.value) === avg);
+    });
+}
+
+function updateTopStars(value, groupName) {
+    calculateAverage();
+}
+
+function submitRating() {
+    var stars = document.querySelectorAll('.star-rating input:checked');
+    if(stars.length === 0){
+        alert('Please select a star rating!');
+        return;
+    }
+
+    document.querySelector('.rating-form').style.display = 'none';
+    document.querySelector('.thank-you').style.display = 'block';
+
+    var selectedStars = stars[0].value;
+    var displayStars = '';
+    for(var i=0; i<selectedStars; i++){
+        displayStars += '★';
+    }
+    document.getElementById('selected-stars').textContent = displayStars;
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+    Staff Selection Commission (Government of India)
+</div>
+
+<div class="rating-container">
+
+<div class="rating-form">
+
+<div class="rating-title">
+    ⭐ Rate This Test
+</div>
+
+<div class="rating-subtitle">
+    Your feedback helps us improve our testing platform
+</div>
+
+<!-- Star Rating -->
+<div class="star-rating">
+    <input type="radio" id="star5" name="rating" value="5" onchange="updateStars('5')">
+    <label for="star5" title="Excellent">★</label>
+    <input type="radio" id="star4" name="rating" value="4" onchange="updateStars('4')">
+    <label for="star4" title="Very Good">★</label>
+    <input type="radio" id="star3" name="rating" value="3" onchange="updateStars('3')">
+    <label for="star3" title="Good">★</label>
+    <input type="radio" id="star2" name="rating" value="2" onchange="updateStars('2')">
+    <label for="star2" title="Fair">★</label>
+    <input type="radio" id="star1" name="rating" value="1" onchange="updateStars('1')">
+    <label for="star1" title="Poor">★</label>
+</div>
+
+<!-- Extra Rating Questions -->
+<div class="extra-questions">
+    <h3>📊 Detailed Ratings</h3>
+    
+    <div class="question-row">
+        <label>🎯 Question Difficulty Level:</label>
+        <div class="star-small">
+            <input type="radio" id="diff5" name="difficulty" value="5" onchange="updateTopStars('5', 'difficulty')"><label for="diff5">★</label>
+            <input type="radio" id="diff4" name="difficulty" value="4" onchange="updateTopStars('4', 'difficulty')"><label for="diff4">★</label>
+            <input type="radio" id="diff3" name="difficulty" value="3" onchange="updateTopStars('3', 'difficulty')"><label for="diff3">★</label>
+            <input type="radio" id="diff2" name="difficulty" value="2" onchange="updateTopStars('2', 'difficulty')"><label for="diff2">★</label>
+            <input type="radio" id="diff1" name="difficulty" value="1" onchange="updateTopStars('1', 'difficulty')"><label for="diff1">★</label>
+        </div>
+    </div>
+
+    <div class="question-row">
+        <label>⏱️ Time Allotted Sufficient:</label>
+        <div class="star-small">
+            <input type="radio" id="time5" name="time" value="5" onchange="updateTopStars('5', 'time')"><label for="time5">★</label>
+            <input type="radio" id="time4" name="time" value="4" onchange="updateTopStars('4', 'time')"><label for="time4">★</label>
+            <input type="radio" id="time3" name="time" value="3" onchange="updateTopStars('3', 'time')"><label for="time3">★</label>
+            <input type="radio" id="time2" name="time" value="2" onchange="updateTopStars('2', 'time')"><label for="time2">★</label>
+            <input type="radio" id="time1" name="time" value="1" onchange="updateTopStars('1', 'time')"><label for="time1">★</label>
+        </div>
+    </div>
+
+    <div class="question-row">
+        <label>📝 Questions Quality:</label>
+        <div class="star-small">
+            <input type="radio" id="qual5" name="quality" value="5" onchange="updateTopStars('5', 'quality')"><label for="qual5">★</label>
+            <input type="radio" id="qual4" name="quality" value="4" onchange="updateTopStars('4', 'quality')"><label for="qual4">★</label>
+            <input type="radio" id="qual3" name="quality" value="3" onchange="updateTopStars('3', 'quality')"><label for="qual3">★</label>
+            <input type="radio" id="qual2" name="quality" value="2" onchange="updateTopStars('2', 'quality')"><label for="qual2">★</label>
+            <input type="radio" id="qual1" name="quality" value="1" onchange="updateTopStars('1', 'quality')"><label for="qual1">★</label>
+        </div>
+    </div>
+
+    <div class="question-row">
+        <label>🌟 Overall Experience:</label>
+        <div class="star-small">
+            <input type="radio" id="over5" name="overall" value="5" onchange="updateTopStars('5', 'overall')"><label for="over5">★</label>
+            <input type="radio" id="over4" name="overall" value="4" onchange="updateTopStars('4', 'overall')"><label for="over4">★</label>
+            <input type="radio" id="over3" name="overall" value="3" onchange="updateTopStars('3', 'overall')"><label for="over3">★</label>
+            <input type="radio" id="over2" name="overall" value="2" onchange="updateTopStars('2', 'overall')"><label for="over2">★</label>
+            <input type="radio" id="over1" name="overall" value="1" onchange="updateTopStars('1', 'overall')"><label for="over1">★</label>
+        </div>
+    </div>
+</div>
+
+<!-- Text Rating -->
+<div class="text-rating">
+    <label>✍️ Write Your Feedback:</label>
+    <textarea placeholder="Tell us what you liked or what we can improve..."></textarea>
+</div>
+
+<!-- Submit Button -->
+<div class="submit-rating">
+    <button onclick="submitRating()">Submit Rating</button>
+</div>
+
+</div>
+
+<!-- Thank You Message -->
+<div class="thank-you">
+    <h2>🎉 Thank You!</h2>
+    <div class="star-display" id="selected-stars"></div>
+    <p>Your feedback has been submitted successfully.</p>
+    <p>We appreciate your time and input!</p>
+    <button class="btn-thankyou" onclick="window.location.href='result.html'">View Results</button>
+</div>
+
+</div>
+
+</body>
+</html>

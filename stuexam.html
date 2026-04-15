@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SSC CGL Mock Test</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 15px 30px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Top Bar */
+.topbar {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.topbar-left {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.topbar-left b {
+    color: #1e3c72;
+    font-size: 16px;
+}
+
+.section-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 8px 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.section-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+}
+
+.section-btn.active {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+.topbar-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-center select {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #1e3c72;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.time-left {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 3px 10px rgba(238, 90, 36, 0.3);
+}
+
+.zoom-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zoom-control span {
+    color: #1e3c72;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.zoom-slider {
+    width: 80px;
+    height: 6px;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+}
+
+.zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    border: 3px solid #667eea;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.theme-btn {
+    padding: 8px 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(30, 60, 114, 0.3);
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 60, 114, 0.5);
+}
+
+.brightness-slider {
+    width: 80px;
+    height: 6px;
+    -webkit-appearance: none;
+    background: linear-gradient(to right, #1a1a1a, #ffffff);
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+}
+
+.brightness-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    border: 3px solid #667eea;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.container {
+    display: flex;
+    padding: 25px;
+    gap: 25px;
+}
+
+/* Left Question Section */
+.question-box {
+    background: white;
+    padding: 30px;
+    width: 70%;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.section {
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1e3c72;
+    font-size: 18px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #667eea;
+}
+
+.question-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.question-hindi {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.options {
+    margin-top: 25px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.options label:hover {
+    background: #e8f0fe;
+    border-color: #667eea;
+    transform: translateX(5px);
+}
+
+.options input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    accent-color: #667eea;
+    cursor: pointer;
+}
+
+.nav-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.nav-btn-preview {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+    box-shadow: 0 3px 10px rgba(108, 117, 125, 0.3);
+}
+
+.nav-btn-preview:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.5);
+}
+
+.nav-btn-next {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+
+.nav-btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+}
+
+.nav-btn-submit {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+    color: white;
+    box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+}
+
+.nav-btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.5);
+}
+
+/* Right Sidebar */
+.sidebar {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.candidate-photo-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.candidate-photo-box h3 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.photo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.candidate-photo-box img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 4px solid #667eea;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.candidate-info {
+    text-align: left;
+}
+
+.candidate-info p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.candidate-info b {
+    color: #1e3c72;
+}
+
+.signature-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.signature-box p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #1e3c72;
+    font-weight: 600;
+}
+
+.signature-box input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.signature-box input[type="text"]:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.tools-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.tool-btn {
+    flex: 1;
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+
+.tool-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+}
+
+.question-grid {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.question-grid h4 {
+    color: #1e3c72;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.grid div {
+    border: 2px solid #e0e0e0;
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f8f9fa;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.grid div:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+    transform: scale(1.05);
+}
+
+.status {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.status div {
+    padding: 8px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.attempted {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+}
+
+.tagged {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    color: #333 !important;
+}
+
+.review {
+    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+}
+
+.unattempted {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+}
+
+/* Dark Theme */
+body.dark {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+body.dark .header {
+    background: linear-gradient(90deg, #0f0f23 0%, #1a1a2e 100%);
+}
+
+body.dark .topbar {
+    background: rgba(26, 26, 46, 0.95);
+}
+
+body.dark .topbar-left b {
+    color: #a0aec0;
+}
+
+body.dark .section-btn {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+}
+
+body.dark .section-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.dark .topbar-center select {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #a0aec0;
+}
+
+body.dark .zoom-control span {
+    color: #a0aec0;
+}
+
+body.dark .question-box {
+    background: #1a1a2e;
+    color: #e2e8f0;
+}
+
+body.dark .section {
+    color: #a0aec0;
+    border-bottom-color: #667eea;
+}
+
+body.dark .question-text {
+    color: #e2e8f0;
+}
+
+body.dark .question-hindi {
+    background: #2d3748;
+    color: #cbd5e0;
+}
+
+body.dark .options label {
+    background: #2d3748;
+    color: #e2e8f0;
+}
+
+body.dark .options label:hover {
+    background: #4a5568;
+}
+
+body.dark .candidate-photo-box {
+    background: #1a1a2e;
+}
+
+body.dark .candidate-photo-box h3 {
+    color: #a0aec0;
+}
+
+body.dark .candidate-info p {
+    color: #cbd5e0;
+}
+
+body.dark .candidate-info b {
+    color: #a0aec0;
+}
+
+body.dark .signature-box {
+    background: #1a1a2e;
+}
+
+body.dark .signature-box p {
+    color: #a0aec0;
+}
+
+body.dark .signature-box input[type="text"] {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+body.dark .question-grid {
+    background: #1a1a2e;
+}
+
+body.dark .question-grid h4 {
+    color: #a0aec0;
+}
+
+body.dark .grid div {
+    background: #2d3748;
+    color: #e2e8f0;
+    border-color: #4a5568;
+}
+
+body.dark .grid div:hover {
+    background: #667eea;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Staff Selection Commission (Government of India)
+</div>
+
+<div class="topbar">
+    <div class="topbar-left">
+        <b>SSC CGL Tier I Free Test</b>
+        <button class="section-btn active" onclick="selectSection('Aptitude')">Aptitude</button>
+        <button class="section-btn" onclick="selectSection('GK')">GK</button>
+        <button class="section-btn" onclick="selectSection('Reasoning')">Reasoning</button>
+        <button class="section-btn" onclick="selectSection('Computer')">Computer</button>
+        <button class="section-btn" onclick="selectSection('English')">English</button>
+    </div>
+    <div class="topbar-center">
+        <span style="color: #1e3c72; font-weight: 600;">Language:</span>
+        <select>
+            <option>English</option>
+            <option>Hindi</option>
+        </select>
+    </div>
+    <div class="topbar-right">
+        <div class="time-left">⏱️ Time Left: 00:59:54</div>
+        <div class="zoom-control">
+            <span>Zoom:</span>
+            <input type="range" class="zoom-slider" min="0" max="100" value="100" oninput="zoomQuestion(this.value)">
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+        <input type="range" class="brightness-slider" min="0" max="100" value="100" oninput="adjustBrightness(this.value)">
+    </div>
+</div>
+
+
+<div class="container">
+
+<!-- Question Area -->
+
+<div class="question-box">
+
+<div class="section">
+    Section : General Intelligence and Reasoning
+</div>
+
+<p class="question-text">
+    Q1. Which one set of letters when sequentially placed at the gaps in the given letter series shall complete it?
+</p>
+
+<p class="question-text">
+    _ a _ aaaba _ _ ba _ ab _
+</p>
+
+<p class="question-hindi">
+    Q1. दी गई अक्षर श्रृंखला में अंतराल पर क्रमशः रखने पर कौन सा अक्षर सेट इसे पूरा करेगा?
+</p>
+
+<p class="question-hindi">
+    _ a _ aaaba _ _ ba _ ab _
+</p>
+
+<div class="options">
+
+<label><input type="radio" name="q1"> A) abaaaa</label>
+
+<label><input type="radio" name="q1"> B) abababa</label>
+
+<label><input type="radio" name="q1"> C) aababa</label>
+
+<label><input type="radio" name="q1"> D) ababaa</label>
+
+</div>
+
+<div class="nav-buttons">
+
+<button class="nav-btn nav-btn-preview">← Preview</button>
+
+<button class="nav-btn nav-btn-next">Next →</button>
+
+<button class="nav-btn nav-btn-submit" onclick="window.location.href='rating.html'">✓ Submit</button>
+
+</div>
+
+</div>
+
+
+<!-- Right Sidebar -->
+
+<div class="sidebar">
+
+<div class="candidate-photo-box">
+
+<h3>👤 Candidate Photo</h3>
+
+<div class="photo-container">
+
+<img src="https://via.placeholder.com/150" alt="Candidate Photo">
+
+<div class="candidate-info">
+
+<p><b>Candidate Name:</b> TEST1</p>
+
+<p><b>Roll No:</b> TEST1</p>
+
+<p style="margin-top: 10px;"><b>Duration:</b> 1 Hour</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="signature-box">
+
+<p>✍️ Signature</p>
+
+<input type="text" placeholder="Enter your signature">
+
+</div>
+
+<div class="tools-buttons">
+
+<button class="tool-btn">📝 Sticky Note</button>
+
+<button class="tool-btn">🧮 Calculator</button>
+
+</div>
+
+
+<div class="question-grid">
+
+<h4>📊 Number of Questions</h4>
+
+<div class="grid">
+
+<div>Q1</div>
+<div>Q2</div>
+<div>Q3</div>
+<div>Q4</div>
+<div>Q5</div>
+<div>Q6</div>
+<div>Q7</div>
+
+<div>Q8</div>
+<div>Q9</div>
+<div>Q10</div>
+<div>Q11</div>
+<div>Q12</div>
+<div>Q13</div>
+<div>Q14</div>
+
+<div>Q15</div>
+<div>Q16</div>
+<div>Q17</div>
+<div>Q18</div>
+<div>Q19</div>
+<div>Q20</div>
+<div>Q21</div>
+
+<div>Q22</div>
+<div>Q23</div>
+<div>Q24</div>
+<div>Q25</div>
+<div>Q26</div>
+<div>Q27</div>
+<div>Q28</div>
+
+<div>Q29</div>
+<div>Q30</div>
+<div>Q31</div>
+<div>Q32</div>
+<div>Q33</div>
+<div>Q34</div>
+<div>Q35</div>
+
+</div>
+
+<div class="status">
+
+<div class="attempted">✓ Attempted</div>
+
+<div class="tagged">🏷️ Tagged</div>
+
+<div class="review">📋 Attempted & Tagged</div>
+
+<div class="unattempted">○ Unattempted</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function toggleTheme(){
+    var body = document.body;
+    var btn = document.querySelector("button[onclick='toggleTheme()']");
+    if(body.classList.contains("dark")){
+        body.classList.remove("dark");
+        btn.innerHTML = "🌙 Dark";
+    }else{
+        body.classList.add("dark");
+        btn.innerHTML = "☀️ Light";
+    }
+}
+
+function adjustBrightness(value){
+    var brightness = 0.3 + (value / 100) * 0.7;
+    document.body.style.filter = "brightness(" + brightness + ")";
+    var btn = document.querySelector("button[onclick='toggleTheme()']");
+    if(value < 30){
+        btn.innerHTML = "🌙 Dark";
+    }else if(value > 70){
+        btn.innerHTML = "☀️ Light";
+    }else{
+        btn.innerHTML = "◐ Dim";
+    }
+}
+
+function selectSection(sectionName){
+    var buttons = document.querySelectorAll('.section-btn');
+    buttons.forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    document.querySelector('.section').innerHTML = "Section : " + sectionName;
+}
+
+function zoomQuestion(value){
+    var scale = 1 + (100 - value) / 100;
+    if(value < 100){
+        document.querySelector('.sidebar').style.display = "none";
+        document.querySelector('.question-box').style.width = "100%";
+        document.querySelector('.question-box').style.transform = "scale(" + scale + ")";
+        document.querySelector('.question-box').style.transformOrigin = "top left";
+    }else{
+        document.querySelector('.sidebar').style.display = "flex";
+        document.querySelector('.question-box').style.width = "70%";
+        document.querySelector('.question-box').style.transform = "scale(1)";
+    }
+}
+</script>
+
+</body>
+</html>
